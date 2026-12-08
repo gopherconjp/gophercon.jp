@@ -11,11 +11,11 @@ The purpose of the Committee is to plan, organize, and operate **GopherCon Japan
 ## Article III. Staff
 
 1. The Committee consists of **Core Staff** and **Support Staff**. The Core Staff is responsible for the governance, management, and decision-making of the Committee, while the Support Staff assists with its activities and operations.
-2. Any member may resign at any time by giving written or electronic notice to the Committee.
+2. Any member may resign at any time by their own will.
 
 ## Article IV. Co-Chairs
 
-1. The Committee shall have two **Co-Chairs** serving as its representatives, who are appointed from among and may be removed by a resolution of the Core Staff.
+1. The Committee shall have two **Co-Chairs** serving as its representatives, who are appointed from among the Core Staff and may be removed by a resolution of the Core Staff.
 2. Each Co-Chair has the individual authority to represent the Committee, execute contracts, and conduct external affairs in accordance with the decisions of the Committee.
 
 ## Article V. Governance
@@ -29,7 +29,7 @@ The management of the Committee's funds, assets, and the allocation of expenses 
 
 ## Article VII. Amendments
 
-These Bylaws may be amended, repealed, or the Committee dissolved by a resolution of the Core Staff.
+These Bylaws may be amended or repealed by a resolution of the Core Staff.
 
 ## Article VIII. Liability
 
