@@ -1,0 +1,14 @@
+---
+import { getLocaleFromPath, getPrefix, localeMap, type LocalesValues } from "intlayer";
+
+import Bylaws from "../../../../components/2027/committee/bylaws/index.astro";
+
+export const getStaticPaths = () =>
+  localeMap(({ locale }) => ({
+    params: { locale: getPrefix(locale).localePrefix },
+  }));
+
+const locale = getLocaleFromPath(Astro.url.pathname) as LocalesValues;
+---
+
+<Bylaws locale={locale} />
