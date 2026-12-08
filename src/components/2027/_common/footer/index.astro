@@ -12,7 +12,10 @@ interface Props {
 }
 const { locale } = Astro.props;
 
-const { backToTop, bylaws, copyright, credit, logoAlt } = getIntlayer("2027-footer", locale);
+const { backToTop, bylaws, copyright, credit, logoAlt, visaSupport } = getIntlayer(
+  "2027-footer",
+  locale,
+);
 
 const FOOTER_BREAK_PX = 820;
 const FOOTER_COMPACT_MIN_PX = 440;
@@ -30,6 +33,10 @@ const FOOTER_COMPACT_MIN_PX = 440;
           <br />
           <a href={getLocalizedUrl("/2027/committee/bylaws", locale)} class="footer__bylaws">
             {bylaws}
+          </a>
+          <br />
+          <a href={getLocalizedUrl("/2027/visa-support", locale)} class="footer__bylaws">
+            {visaSupport}
           </a>
           <br />
           <Breakable value={credit} space={locale !== "ja"} />

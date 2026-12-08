@@ -1,0 +1,14 @@
+---
+import { getLocaleFromPath, getPrefix, localeMap, type LocalesValues } from "intlayer";
+
+import VisaSupport from "../../../components/2027/visa-support/index.astro";
+
+export const getStaticPaths = () =>
+  localeMap(({ locale }) => ({
+    params: { locale: getPrefix(locale).localePrefix },
+  }));
+
+const locale = getLocaleFromPath(Astro.url.pathname) as LocalesValues;
+---
+
+<VisaSupport locale={locale} />

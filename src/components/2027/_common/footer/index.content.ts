@@ -15,6 +15,7 @@ const content = {
       en: ["© 2026-2027", ["GopherCon Japan", "Organizing Committee"]],
       ja: "© 2026-2027 GopherCon Japan 運営委員会",
     }),
+    visaSupport: t({ en: "Visa Support", ja: "ビザサポート" }),
     bylaws: t({ en: "Bylaws", ja: "会則" }),
     credit: t<Breakable>({
       en: [["The Go gopher", "was designed"], "by Renée French."],

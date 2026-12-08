@@ -1,0 +1,32 @@
+---
+import { getIntlayer, type LocalesValues } from "intlayer";
+
+import ContentBox from "../../_common/content-box/index.astro";
+import Markdown from "../_common/Markdown.astro";
+import PageBanner from "../_common/page-banner/index.astro";
+import Layout from "../_layouts/Layout.astro";
+
+interface Props {
+  locale: LocalesValues;
+}
+const { locale } = Astro.props;
+
+const { description, title } = getIntlayer("2027-visa-support", locale);
+---
+
+<Layout locale={locale} title={title} description={description}>
+  <PageBanner titleJa="ビザサポート" titleEn="Visa Support" />
+  <section>
+    <ContentBox variant="text">
+      <div class="visa-support__content">
+        <Markdown slug="visa-support" locale={locale} />
+      </div>
+    </ContentBox>
+  </section>
+</Layout>
+
+<style>
+  .visa-support__content {
+    padding: var(--_spacing-64) 0;
+  }
+</style>
