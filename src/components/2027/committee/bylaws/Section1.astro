@@ -1,0 +1,27 @@
+---
+import type { LocalesValues } from "intlayer";
+
+import ContentBox from "../../../_common/content-box/index.astro";
+import Markdown from "../../_common/Markdown.astro";
+
+interface Props {
+  locale: LocalesValues;
+}
+const { locale } = Astro.props;
+---
+
+<section class="bylaws-section1">
+  <ContentBox variant="text">
+    <div class="bylaws-section1__content">
+      <Markdown slug="bylaws" locale={locale} collection="markdownIndex" />
+    </div>
+  </ContentBox>
+</section>
+
+<style>
+  .bylaws-section1__content {
+    display: grid;
+    gap: var(--_spacing-40);
+    padding: var(--_spacing-64) 0;
+  }
+</style>

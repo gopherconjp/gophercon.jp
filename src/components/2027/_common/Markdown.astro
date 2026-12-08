@@ -5,10 +5,11 @@ import type { LocalesValues } from "intlayer";
 interface Props {
   slug: string;
   locale: LocalesValues;
+  collection?: "markdown2027" | "markdownIndex";
 }
-const { slug, locale } = Astro.props;
+const { slug, locale, collection = "markdown2027" } = Astro.props;
 
-const entry = await getEntry("markdown2027", `${slug}-${locale}`);
+const entry = await getEntry(collection, `${slug}-${locale}`);
 if (!entry) {
   throw new Error(`Markdown entry not found: ${slug}-${locale}`);
 }
