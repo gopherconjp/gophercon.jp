@@ -15,7 +15,7 @@ The purpose of the Committee is to plan, organize, and operate **GopherCon Japan
 
 ## Article IV. Co-Chairs
 
-1. The Committee shall have two **Co-Chairs** serving as its representatives, who are appointed from among the Core Staff and may be removed by a resolution of the Core Staff.
+1. The Committee shall have two **Co-Chairs** serving as its representatives, who are appointed from among the Core Staff by a resolution of the Core Staff and may be removed by a resolution of the Core Staff.
 2. Each Co-Chair has the individual authority to represent the Committee, execute contracts, and conduct external affairs in accordance with the decisions of the Committee.
 
 ## Article V. Governance
