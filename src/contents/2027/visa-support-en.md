@@ -22,14 +22,14 @@ We do not issue a Letter of Guarantee.
 
 Submit your request through the [visa support document request form](https://forms.gle/x94SS5qdruvEgkak7).
 
-- Request deadline: January 23, 2027, three weeks before the first day of the conference (February 13, 2027)
+- Request deadline for initial issuance and reissuance: January 23, 2027, three weeks before the first day of the conference (February 13, 2027)
 - Estimated issuance time: within two weeks of your request
 
 This estimate covers document issuance by the Organizing Committee. Please request documents well in advance, allowing additional time for visa processing.
 
-## Reissuance and corrections
+## Reissuance
 
-If you need documents reissued or their contents corrected, submit a new request through the [same request form](https://forms.gle/x94SS5qdruvEgkak7). We handle corrections as reissuance requests and do not make individual amendments.
+If there are errors in the documents or you need them reissued, submit a new request through the [same request form](https://forms.gle/x94SS5qdruvEgkak7). We do not make individual corrections.
 
 ## Important notes
 
