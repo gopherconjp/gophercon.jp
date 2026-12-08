@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { getIntlayer, type LocalesValues } from "intlayer";
+import { getIntlayer, getLocalizedUrl, type LocalesValues } from "intlayer";
 
 import Breakable from "../../../_common/breakable/index.astro";
 import ContentBox from "../../../_common/content-box/index.astro";
@@ -12,7 +12,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 
-const { backToTop, copyright, credit, logoAlt, regulation } = getIntlayer("2027-footer", locale);
+const { backToTop, bylaws, copyright, credit, logoAlt } = getIntlayer("2027-footer", locale);
 
 const FOOTER_BREAK_PX = 820;
 const FOOTER_COMPACT_MIN_PX = 440;
@@ -28,11 +28,12 @@ const FOOTER_COMPACT_MIN_PX = 440;
         <p class="footer__body">
           <Breakable value={copyright} space={locale !== "ja"} />
           <br />
+          <a href={getLocalizedUrl("/2027/committee/bylaws", locale)} class="footer__bylaws">
+            {bylaws}
+          </a>
+          <br />
           <Breakable value={credit} space={locale !== "ja"} />
         </p>
-        <a href="/regulation" lang={locale === "ja" ? "ja" : "en"} class="footer__regulation">
-          {regulation}
-        </a>
       </div>
       <div class="footer__top">
         <NavLink href="#top">{backToTop}</NavLink>
@@ -78,14 +79,14 @@ const FOOTER_COMPACT_MIN_PX = 440;
     margin-top: var(--_spacing-8);
   }
 
-  .footer__regulation {
-    font-size: var(--_font-size-small);
-    color: var(--_color-dark);
-  }
-
   .footer__body {
     margin: 0;
     font-size: var(--_font-size-small);
+  }
+
+  .footer__bylaws {
+    font-size: var(--_font-size-small);
+    color: var(--_color-dark);
   }
 </style>
 
