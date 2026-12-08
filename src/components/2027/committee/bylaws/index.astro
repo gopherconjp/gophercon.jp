@@ -1,0 +1,19 @@
+---
+import { getIntlayer, type LocalesValues } from "intlayer";
+
+import PageBanner from "../../_common/page-banner/index.astro";
+import Layout from "../../_layouts/Layout.astro";
+import Section1 from "./Section1.astro";
+
+interface Props {
+  locale: LocalesValues;
+}
+const { locale } = Astro.props;
+
+const { description, title } = getIntlayer("committee-bylaws", locale);
+---
+
+<Layout locale={locale} title={title} description={description}>
+  <PageBanner titleJa="運営委員会 会則" titleEn="Bylaws of the Committee" />
+  <Section1 locale={locale} />
+</Layout>

@@ -7,7 +7,6 @@ export const key = "2027-footer" as const;
 const content = {
   key,
   content: {
-    regulation: t({ en: "Regulations (Japanese)", ja: "会則" }),
     backToTop: t({
       en: "↑Back to Top",
       ja: "↑上へ戻る",
@@ -16,6 +15,7 @@ const content = {
       en: ["© 2026-2027", ["GopherCon Japan", "Organizing Committee"]],
       ja: "© 2026-2027 GopherCon Japan 運営委員会",
     }),
+    bylaws: t({ en: "Bylaws", ja: "会則" }),
     credit: t<Breakable>({
       en: [["The Go gopher", "was designed"], "by Renée French."],
       ja: "The Go gopher was designed by Renée French.",
