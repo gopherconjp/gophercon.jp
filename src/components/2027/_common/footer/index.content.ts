@@ -15,6 +15,7 @@ const content = {
       en: ["© 2026-2027", ["GopherCon Japan", "Organizing Committee"]],
       ja: "© 2026-2027 GopherCon Japan 運営委員会",
     }),
+    bylaws: t({ en: "Bylaws", ja: "会則" }),
     credit: t<Breakable>({
       en: [["The Go gopher", "was designed"], "by Renée French."],
       ja: "The Go gopher was designed by Renée French.",
