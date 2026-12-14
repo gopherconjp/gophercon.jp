@@ -1,7 +1,7 @@
 name: penpot
 
 x-flags: &penpot-flags
-  PENPOT_FLAGS: disable-registration enable-mcp enable-access-tokens enable-prepl-server disable-onboarding disable-secure-session-cookies
+  PENPOT_FLAGS: disable-registration enable-mcp enable-access-tokens enable-prepl-server disable-onboarding disable-secure-session-cookies disable-admin-console
 
 x-uri: &penpot-public-uri
   PENPOT_PUBLIC_URI: http://localhost:9001
@@ -43,6 +43,7 @@ services:
   penpot-backend:
     image: "penpotapp/backend:2.20.0"
     restart: always
+    mem_limit: "4g"
     volumes:
       - penpot_assets:/opt/data/assets
     depends_on:
@@ -62,6 +63,7 @@ services:
       PENPOT_OBJECTS_STORAGE_FS_DIRECTORY: /opt/data/assets
       PENPOT_TELEMETRY_ENABLED: "false"
       PENPOT_TELEMETRY_REFERER: compose
+      JVM_OPTS: "-Xmx3g"
 
   penpot-mcp:
     image: "penpotapp/mcp:2.20.0"
