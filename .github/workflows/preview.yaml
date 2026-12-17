@@ -36,7 +36,7 @@ jobs:
         if: steps.build.outcome == 'success'
         run: |
           set -o pipefail
-          output="$(bun run cf previews deploy --prebuilt --mode dev --preview-name "pr-${{ github.event.pull_request.number }}" | sed -n '/^{/,$p')"
+          output="$(bun run cf previews deploy ./dist --mode dev --preview-name "pr-${{ github.event.pull_request.number }}" | sed -n '/^{/,$p')"
           printf '%s\n' "${output}"
 
           preview_url="$(printf '%s' "${output}" | jq -r '.preview_urls[0] // empty')"
