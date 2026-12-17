@@ -59,8 +59,8 @@ src/
 
 ## Deployment
 
-Cloudflare Workers (Static Assets) with a pull-based build — `wrangler.jsonc`
-points `assets.directory` at `./dist`. To preview on the Workers runtime:
+Cloudflare Workers (Static Assets) with a pull-based build — `cloudflare.config.ts`
+points the assets at `./dist`. To preview on the Workers runtime:
 
 ```sh
 bun run preview:cf
