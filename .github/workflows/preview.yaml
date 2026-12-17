@@ -36,11 +36,11 @@ jobs:
         if: steps.build.outcome == 'success'
         run: |
           set -o pipefail
-          output="$(bun run wrangler preview --env dev --name "pr-${{ github.event.pull_request.number }}" --json | sed -n '/^{/,$p')"
+          output="$(bun run cf previews deploy ./dist --mode dev --preview-name "pr-${{ github.event.pull_request.number }}" | sed -n '/^{/,$p')"
           printf '%s\n' "${output}"
 
-          preview_url="$(printf '%s' "${output}" | jq -r '.preview_urls[0] // .preview.urls[0] // empty')"
-          deployment_url="$(printf '%s' "${output}" | jq -r '.deployment.urls[0] // empty')"
+          preview_url="$(printf '%s' "${output}" | jq -r '.preview_urls[0] // empty')"
+          deployment_url="$(printf '%s' "${output}" | jq -r '.deployment_urls[0] // empty')"
           if [[ -z "${preview_url}" || -z "${deployment_url}" ]]; then
             echo "Preview URLs are empty" >&2
             exit 1
@@ -111,7 +111,7 @@ jobs:
       - name: Setup Bun environment
         uses: logica-oss/actions-toolkit/setup-bun@a4978d282304d2773d1b2ec173defb4050e37252 # v1.2.9
       - name: Delete Preview
-        run: bun run wrangler preview delete --env dev --name "pr-${{ github.event.pull_request.number }}" --skip-confirmation
+        run: bun run cf previews delete "pr-${{ github.event.pull_request.number }}" --mode dev --worker dev-gophercon-jp --force
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

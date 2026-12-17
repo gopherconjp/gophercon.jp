@@ -59,8 +59,10 @@ src/
 
 ## Deployment
 
-Cloudflare Workers (Static Assets) with a pull-based build — `wrangler.jsonc`
-points `assets.directory` at `./dist`. To preview on the Workers runtime:
+Cloudflare Workers (Static Assets) with a pull-based build — `cf` detects the
+Astro output directory (`./dist`) automatically, while `cloudflare.config.ts`
+sets asset request behavior (`htmlHandling`, `notFoundHandling`). The preview
+workflow passes `./dist` explicitly. To preview on the Workers runtime:
 
 ```sh
 bun run preview:cf

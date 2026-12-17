@@ -9,9 +9,9 @@
     "build": "bun -b astro build",
     "build:dev": "bun run build && bun run build:storybook",
     "preview": "bun -b astro preview",
-    "preview:cf": "wrangler dev",
-    "deploy": "bun -b astro build && wrangler deploy",
-    "deploy:dev": "bun -b astro build && wrangler deploy --env dev",
+    "preview:cf": "bun run build && bun run cf dev",
+    "deploy": "bun run cf deploy",
+    "deploy:dev": "bun run cf deploy --mode dev",
     "check": "bun -b astro sync && bun -b tsrs --noEmit --runExternalCode",
     "lint:ox": "TSRS_LINT_RUN_EXTERNAL_CODE=1 bun -b oxlint --fix-dangerously",
     "lint:eslint": "bun -b eslint --fix \"src/**/*.astro\"",
@@ -49,6 +49,7 @@
     "@types/bun": "1.4.5",
     "@types/html-escaper": "3.0.4",
     "@typescript-eslint/parser": "8.75.0",
+    "cf": "1.1.0",
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
     "knip": "6.56.0",
@@ -64,8 +65,7 @@
     "syndep": "0.2.0",
     "tsrs": "7.1.0-rc.4",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.75.0",
-    "wrangler": "4.173.1"
+    "typescript-eslint": "8.75.0"
   },
   "simple-git-hooks": {
     "post-merge": "bun run syndep-bun",
