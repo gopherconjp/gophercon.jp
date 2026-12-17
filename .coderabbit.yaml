@@ -47,3 +47,6 @@ reviews:
         Intentional; accept by design (do not report): Mastodon `handle` stays short `@gopherconjp`.
     - path: ".github/workflows/autofix.yaml"
       instructions: "Accept by design (do not report): the synac step intentionally omits the version input to always use the latest release; do not suggest pinning a version."
+    - path: "package.json"
+      instructions: |
+        Accept by design (do not report): `astro.config.ts` already declares `output: "static"` with no adapter or `root`, satisfying the cf static-site detector; `bun run cf deploy --dry-run` (and `--mode dev`) from a clean state generates Build Output, so do not re-raise the detector concern.
