@@ -8,6 +8,7 @@ export default defineConfig((ctx) => {
           name: "dev-gophercon-jp",
           compatibilityDate: "2026-12-08",
           workersDev: false,
+          previewUrls: true,
           observability: {
             enabled: false,
           },
