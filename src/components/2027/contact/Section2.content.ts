@@ -37,6 +37,12 @@ const content = {
           label: "Promotion Team",
           description: ["Inquiries about", "interviews, coverage,", "and promotion matters"],
         },
+        {
+          email: "visa-support@gophercon.jp",
+          emailDisplay: ["visa-support", ["@gophercon", ".jp"]],
+          label: "Visa Support Team",
+          description: ["Inquiries about", "visa support,", "e.g. Invitation Letter"],
+        },
       ],
       ja: [
         {
@@ -67,6 +73,12 @@ const content = {
           emailDisplay: ["promotion", ["@gophercon", ".jp"]],
           label: "広報担当",
           description: ["取材・掲載など、", "広報に関する", "お問い合わせ"],
+        },
+        {
+          email: "visa-support@gophercon.jp",
+          emailDisplay: ["visa-support", ["@gophercon", ".jp"]],
+          label: "ビザサポート担当",
+          description: ["招へい理由書など、", "ビザサポートに関する", "お問い合わせ"],
         },
       ],
     }),
