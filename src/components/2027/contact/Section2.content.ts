@@ -32,10 +32,10 @@ const content = {
           description: ["Inquiries about", "sponsorships"],
         },
         {
-          email: "press@gophercon.jp",
-          emailDisplay: ["press", ["@gophercon", ".jp"]],
-          label: "Press Team",
-          description: ["Inquiries about", "interviews, coverage,", "and press matters"],
+          email: "promotion@gophercon.jp",
+          emailDisplay: ["promotion", ["@gophercon", ".jp"]],
+          label: "Promotion Team",
+          description: ["Inquiries about", "interviews, coverage,", "and promotion matters"],
         },
       ],
       ja: [
@@ -63,8 +63,8 @@ const content = {
           description: ["スポンサーシップや", "協賛に関する", "お問い合わせ"],
         },
         {
-          email: "press@gophercon.jp",
-          emailDisplay: ["press", ["@gophercon", ".jp"]],
+          email: "promotion@gophercon.jp",
+          emailDisplay: ["promotion", ["@gophercon", ".jp"]],
           label: "広報担当",
           description: ["取材・掲載など、", "広報に関する", "お問い合わせ"],
         },
