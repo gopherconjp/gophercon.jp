@@ -49,7 +49,7 @@
     "@types/bun": "1.4.5",
     "@types/html-escaper": "3.0.4",
     "@typescript-eslint/parser": "8.76.0",
-    "cf": "1.1.0",
+    "cf": "1.2.0",
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
     "knip": "6.56.2",
