@@ -46,7 +46,7 @@
     "@storybook-astro/framework": "2.0.0",
     "@storybook/builder-vite": "11.0.7",
     "@stylistic/stylelint-config": "6.1.0",
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "@types/html-escaper": "3.0.4",
     "@typescript-eslint/parser": "8.76.0",
     "cf": "1.2.0",
