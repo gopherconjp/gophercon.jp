@@ -66,7 +66,7 @@ jobs:
           ref: main
           persist-credentials: false
       - name: Setup Bun environment
-        uses: logica-oss/actions-toolkit/setup-bun@71e16df8eb77a0337257dee43bab1df592fea06b # v1.2.10
+        uses: logica-oss/actions-toolkit/setup-bun@d4584bb16ae936fb9d191c055c18c44fca3664b1 # v1.2.11
       - name: Deploy to Cloudflare Workers
         run: bun run deploy
         env:
