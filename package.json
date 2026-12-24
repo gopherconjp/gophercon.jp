@@ -54,7 +54,7 @@
     "eslint-plugin-astro": "3.2.3",
     "knip": "6.57.0",
     "oxfmt": "0.84.0",
-    "oxlint": "1.98.0",
+    "oxlint": "1.99.0",
     "playwright-core": "1.66.1",
     "postcss-html": "2.0.1",
     "simple-git-hooks": "2.14.0",
