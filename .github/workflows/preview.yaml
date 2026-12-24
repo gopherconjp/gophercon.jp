@@ -25,7 +25,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Setup Bun environment
-        uses: logica-oss/actions-toolkit/setup-bun@71e16df8eb77a0337257dee43bab1df592fea06b # v1.2.10
+        uses: logica-oss/actions-toolkit/setup-bun@d4584bb16ae936fb9d191c055c18c44fca3664b1 # v1.2.11
       - name: Build
         id: build
         run: bun run build
@@ -109,7 +109,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Setup Bun environment
-        uses: logica-oss/actions-toolkit/setup-bun@71e16df8eb77a0337257dee43bab1df592fea06b # v1.2.10
+        uses: logica-oss/actions-toolkit/setup-bun@d4584bb16ae936fb9d191c055c18c44fca3664b1 # v1.2.11
       - name: Delete Preview
         run: bun run cf previews delete "pr-${{ github.event.pull_request.number }}" --mode dev --worker dev-gophercon-jp --force
         env:
