@@ -122,7 +122,10 @@ export const auditPage = (pageName: string, tops: ShapeInfo[], issues: string[])
   }
 };
 
-export const auditFile = async (penpot: Penpot, file: string): Promise<string[]> => {
+export const auditFile = async (
+  penpot: Penpot,
+  file: string,
+): Promise<{ fileId: string; issues: string[] }> => {
   const design = await penpot.findDesign(cfg.project, file);
   if (!design?.file) {
     throw new Error(`No design file "${file}" yet. Run: bun run penpot`);
@@ -134,7 +137,7 @@ export const auditFile = async (penpot: Penpot, file: string): Promise<string[]>
     auditPage(`${file} / ${page.name}`, page.tops, issues);
   }
 
-  return issues;
+  return { fileId: design.file.id, issues };
 };
 
 const main = async (): Promise<void> => {
@@ -143,7 +146,7 @@ const main = async (): Promise<void> => {
 
   const issues: string[] = [];
   for (const file of cfg.files) {
-    const fileIssues = await auditFile(penpot, file);
+    const { issues: fileIssues } = await auditFile(penpot, file);
     console.log(`Audited "${file}": ${fileIssues.length} issue(s)`);
     issues.push(...fileIssues);
   }

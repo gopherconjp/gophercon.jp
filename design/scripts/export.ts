@@ -15,12 +15,7 @@ const exportOne = async (penpot: Penpot, file: string): Promise<void> => {
 
   const snapshot = snapshotPath(file);
 
-  const design = await penpot.findDesign(cfg.project, file);
-  if (!design?.file) {
-    throw new Error(`No design file "${file}" yet. Run: bun run penpot`);
-  }
-
-  const issues = await auditFile(penpot, file);
+  const { fileId, issues } = await auditFile(penpot, file);
   if (issues.length > 0) {
     for (const issue of issues) {
       console.error(`- ${issue}`);
@@ -31,7 +26,7 @@ const exportOne = async (penpot: Penpot, file: string): Promise<void> => {
   console.log(`Exporting "${file}" ...`);
 
   mkdirSync(dirname(snapshot), { recursive: true });
-  await Bun.write(snapshot, await penpot.exportFile(design.file.id));
+  await Bun.write(snapshot, await penpot.exportFile(fileId));
 
   console.log(`Snapshot: design/snapshot/${file}.penpot`);
 };
