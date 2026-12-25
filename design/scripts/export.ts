@@ -2,6 +2,7 @@ import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 
 import { runMain } from "../../scripts/lib/cli.ts";
+import { auditFile } from "./audit.ts";
 import { cfg, isLib, snapshotPath } from "./lib/config.ts";
 import { Penpot } from "./lib/penpot.ts";
 
@@ -17,6 +18,14 @@ const exportOne = async (penpot: Penpot, file: string): Promise<void> => {
   const design = await penpot.findDesign(cfg.project, file);
   if (!design?.file) {
     throw new Error(`No design file "${file}" yet. Run: bun run penpot`);
+  }
+
+  const issues = await auditFile(penpot, file);
+  if (issues.length > 0) {
+    for (const issue of issues) {
+      console.error(`- ${issue}`);
+    }
+    throw new Error(`Audit failed for "${file}": ${issues.length} issue(s). Fix before exporting.`);
   }
 
   console.log(`Exporting "${file}" ...`);

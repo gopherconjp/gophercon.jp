@@ -26,6 +26,32 @@ interface FontVariant {
   fontStyle: string;
 }
 
+interface StrokeInfo {
+  color: string;
+  width: number;
+  style: string;
+  alignment: string;
+}
+
+export interface ShapeInfo {
+  name: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  strokes: StrokeInfo[];
+  variantProps: Record<string, string> | null;
+  variantError: string | null;
+  isVariantContainer: boolean;
+  children: ShapeInfo[];
+}
+
+export interface PageInfo {
+  id: string;
+  name: string;
+  tops: ShapeInfo[];
+}
+
 export class PenpotError extends Error {
   constructor(
     message: string,
@@ -40,6 +66,91 @@ const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/;
 
 // Minimal client for Penpot's RPC API: POST /api/main/methods/<name>,
 // auth via the `auth-token` cookie returned by login().
+interface RawShape {
+  id: string;
+  name?: string;
+  x?: number;
+  y?: number;
+  width?: number;
+  height?: number;
+  strokes?: Array<{
+    strokeColor?: string;
+    strokeWidth?: number;
+    strokeStyle?: string;
+    strokeAlignment?: string;
+  }>;
+  componentId?: string;
+  isVariantContainer?: boolean;
+  shapes?: string[];
+}
+
+interface RawComponent {
+  variantProperties?: Array<{ name: string; value: string }>;
+}
+
+interface RawPage {
+  id: string;
+  name: string;
+  objects?: Record<string, RawShape>;
+}
+
+interface RawFile {
+  data?: {
+    pagesIndex?: Record<string, RawPage>;
+    components?: Record<string, RawComponent>;
+  };
+}
+
+const parsePages = (file: RawFile): PageInfo[] => {
+  const components = file.data?.components ?? {};
+  const pages = Object.values(file.data?.pagesIndex ?? {});
+
+  return pages.map((page) => {
+    const objects = page.objects ?? {};
+
+    const build = (id: string, depth: number): ShapeInfo | null => {
+      const o = objects[id];
+      if (!o || depth > 8) {
+        return null;
+      }
+
+      const props = o.componentId ? components[o.componentId]?.variantProperties : undefined;
+      const variantProps = props
+        ? Object.fromEntries(props.map((pr) => [pr.name, pr.value]))
+        : null;
+
+      const children = (o.shapes ?? [])
+        .map((cid) => build(cid, depth + 1))
+        .filter((c): c is ShapeInfo => c !== null);
+
+      return {
+        name: o.name ?? "",
+        x: o.x ?? 0,
+        y: o.y ?? 0,
+        w: o.width ?? 0,
+        h: o.height ?? 0,
+        strokes: (o.strokes ?? []).map((s) => ({
+          color: s.strokeColor ?? "",
+          width: s.strokeWidth ?? 0,
+          style: s.strokeStyle ?? "",
+          alignment: s.strokeAlignment ?? "",
+        })),
+        variantProps,
+        variantError: null,
+        isVariantContainer: o.isVariantContainer ?? false,
+        children,
+      };
+    };
+
+    const root = Object.values(objects).find((o) => o.name === "Root Frame");
+    const tops = (root?.shapes ?? [])
+      .map((id) => build(id, 0))
+      .filter((t): t is ShapeInfo => t !== null);
+
+    return { id: page.id, name: page.name, tops };
+  });
+};
+
 export class Penpot {
   private token: string | null = null;
 
@@ -75,8 +186,9 @@ export class Penpot {
   private async request<T>(method: string, params: Record<string, unknown> = {}): Promise<T> {
     const text = await this.post(method, params);
 
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- JSON.parse is untyped
-    return text ? (JSON.parse(text) as T) : (null as T);
+    const parsed: unknown = text ? JSON.parse(text) : null;
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- Penpot RPC returns untyped JSON
+    return parsed as T;
   }
 
   async login(email: string, password: string): Promise<void> {
@@ -216,6 +328,11 @@ export class Penpot {
     });
   }
 
+  async getPages(fileId: string): Promise<PageInfo[]> {
+    const file = await this.request<RawFile>("get-file", { id: fileId });
+    return parsePages(file);
+  }
+
   async exportFile(fileId: string): Promise<Response> {
     const body = await this.post("export-binfile", {
       fileId,
@@ -223,7 +340,13 @@ export class Penpot {
       embedAssets: true,
     });
 
-    const uri = body.match(/"~#uri":"([^"]+)"/)?.[1];
+    const uri =
+      body.match(/"~#uri":"([^"]+)"/)?.[1] ??
+      (() => {
+        const end = body.split("event: end").pop() ?? "";
+        const path = end.match(/"path":"([^"]+)"/)?.[1];
+        return path ? `${this.url}${path.replaceAll("\\/", "/")}` : undefined;
+      })();
     if (!uri) {
       throw new Error("export-binfile: no asset URL in response");
     }
