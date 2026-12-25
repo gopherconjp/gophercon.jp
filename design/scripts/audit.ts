@@ -7,7 +7,12 @@ import { Penpot, type ShapeInfo } from "./lib/penpot.ts";
 const TOL = 0.01;
 
 const hasStroke = (strokes: ShapeInfo["strokes"], color: string): boolean =>
-  strokes.some((s) => s.color.toLowerCase() === color.toLowerCase());
+  strokes.some(
+    (s) =>
+      s.color.toLowerCase() === color.toLowerCase() &&
+      Math.abs(s.width - 2) <= TOL &&
+      s.style === "solid",
+  );
 
 const overlaps = (a: ShapeInfo, b: ShapeInfo): boolean => {
   const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
@@ -24,7 +29,10 @@ export const auditPage = (pageName: string, tops: ShapeInfo[], issues: string[])
     issues.push(`${pageName}: Components board at x=${comps.x} (expected 2260)`);
   }
   if (!hasStroke(comps.strokes, "#8715E2")) {
-    issues.push(`${pageName}: Components board missing #8715E2 stroke`);
+    issues.push(`${pageName}: Components board missing #8715E2 solid stroke (width 2)`);
+  }
+  if (comps.fills.length > 0) {
+    issues.push(`${pageName}: Components board must have no fill`);
   }
 
   const containers = comps.children;
@@ -44,7 +52,12 @@ export const auditPage = (pageName: string, tops: ShapeInfo[], issues: string[])
 
     const mains = vc.children;
     for (const m of mains) {
-      if (m.x + m.w > vc.x + vc.w - 30 + TOL || m.y + m.h > vc.y + vc.h - 30 + TOL) {
+      if (
+        m.x < vc.x + 30 - TOL ||
+        m.y < vc.y + 30 - TOL ||
+        m.x + m.w > vc.x + vc.w - 30 + TOL ||
+        m.y + m.h > vc.y + vc.h - 30 + TOL
+      ) {
         issues.push(
           `${label}: main ${m.name} at ${m.x},${m.y} ${m.w}x${m.h} overflows container ${vc.w}x${vc.h}`,
         );
@@ -105,4 +118,6 @@ const main = async (): Promise<void> => {
   console.log("\nNo issues found.");
 };
 
-runMain(main, "penpot");
+if (import.meta.main) {
+  runMain(main, "penpot");
+}

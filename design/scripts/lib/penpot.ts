@@ -39,6 +39,7 @@ export interface ShapeInfo {
   y: number;
   w: number;
   h: number;
+  fills: unknown[];
   strokes: StrokeInfo[];
   variantProps: Record<string, string> | null;
   variantError: string | null;
@@ -81,6 +82,7 @@ interface RawShape {
   }>;
   componentId?: string;
   isVariantContainer?: boolean;
+  fills?: unknown[];
   shapes?: string[];
 }
 
@@ -129,6 +131,7 @@ const parsePages = (file: RawFile): PageInfo[] => {
         y: o.y ?? 0,
         w: o.width ?? 0,
         h: o.height ?? 0,
+        fills: o.fills ?? [],
         strokes: (o.strokes ?? []).map((s) => ({
           color: s.strokeColor ?? "",
           width: s.strokeWidth ?? 0,
