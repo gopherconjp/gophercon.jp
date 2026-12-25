@@ -10,10 +10,13 @@ export interface FrameDriver {
 
 export const createTimeline = (page: Page, spec: VideoSpec): FrameDriver => ({ page, spec });
 
+declare global {
+  var playwrightClock: WeakMap<Animation, number> | undefined;
+}
+
 const driveClock = (page: Page, mode: number | "reset" | null): Promise<void> =>
   page.evaluate((step: number | "reset" | null) => {
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- untyped page global
-    const store = globalThis as unknown as Record<string, unknown>;
+    const store = globalThis;
     if (step === "reset") {
       store.playwrightClock = new WeakMap<Animation, number>();
       return;
@@ -21,8 +24,7 @@ const driveClock = (page: Page, mode: number | "reset" | null): Promise<void> =>
     if (!(store.playwrightClock instanceof WeakMap)) {
       store.playwrightClock = new WeakMap<Animation, number>();
     }
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- just narrowed above
-    const elapsed = store.playwrightClock as WeakMap<Animation, number>;
+    const elapsed: WeakMap<Animation, number> = store.playwrightClock;
 
     for (const animation of document.getAnimations()) {
       try {
