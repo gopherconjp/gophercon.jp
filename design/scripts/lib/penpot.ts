@@ -104,8 +104,13 @@ interface RawFile {
 }
 
 const parsePages = (file: RawFile): PageInfo[] => {
+  const pagesIndex = file.data?.pagesIndex;
+  if (!pagesIndex) {
+    throw new Error("get-file response has no pagesIndex; cannot audit pages");
+  }
+
   const components = file.data?.components ?? {};
-  const pages = Object.values(file.data?.pagesIndex ?? {});
+  const pages = Object.values(pagesIndex);
 
   return pages.map((page) => {
     const objects = page.objects ?? {};

@@ -20,13 +20,38 @@ const overlaps = (a: ShapeInfo, b: ShapeInfo): boolean => {
   return ox > TOL && oy > TOL;
 };
 
-export const auditPage = (pageName: string, tops: ShapeInfo[], issues: string[]): void => {
-  const comps = tops.find((t) => t.name.startsWith("Components"));
-  if (!comps) {
+const checkBoard = (
+  pageName: string,
+  tops: ShapeInfo[],
+  name: string,
+  x: number,
+  y: number,
+  w: number,
+  issues: string[],
+): void => {
+  const board = tops.find((t) => t.name.startsWith(name));
+  if (!board) {
+    issues.push(`${pageName}: missing ${name} board`);
     return;
   }
-  if (Math.abs(comps.x - 2260) > TOL) {
-    issues.push(`${pageName}: Components board at x=${comps.x} (expected 2260)`);
+  if (Math.abs(board.x - x) > TOL || Math.abs(board.y - y) > TOL || Math.abs(board.w - w) > TOL) {
+    issues.push(
+      `${pageName}: ${name} board at ${board.x},${board.y} ${board.w}x${board.h} (expected ${x},${y} ${w} wide)`,
+    );
+  }
+};
+
+export const auditPage = (pageName: string, tops: ShapeInfo[], issues: string[]): void => {
+  checkBoard(pageName, tops, "Desktop", 0, 0, 1440, issues);
+  checkBoard(pageName, tops, "Mobile", 1600, 0, 390, issues);
+
+  const comps = tops.find((t) => t.name.startsWith("Components"));
+  if (!comps) {
+    issues.push(`${pageName}: missing Components board`);
+    return;
+  }
+  if (Math.abs(comps.x - 2260) > TOL || Math.abs(comps.y) > TOL) {
+    issues.push(`${pageName}: Components board at ${comps.x},${comps.y} (expected 2260,0)`);
   }
   if (!hasStroke(comps.strokes, "#8715E2")) {
     issues.push(`${pageName}: Components board missing #8715E2 solid stroke (width 2)`);
@@ -36,8 +61,10 @@ export const auditPage = (pageName: string, tops: ShapeInfo[], issues: string[])
   }
 
   const containers = comps.children;
+  const allMains: Array<{ label: string; main: ShapeInfo }> = [];
   containers.forEach((vc) => {
     const label = `${pageName} / ${vc.name}`;
+
     if (!vc.isVariantContainer) {
       issues.push(`${label}: not a variant container`);
     }
@@ -47,6 +74,16 @@ export const auditPage = (pageName: string, tops: ShapeInfo[], issues: string[])
     if (Math.abs(vc.x - comps.x - 60) > TOL && Math.abs(vc.y - comps.y - 60) > TOL) {
       issues.push(
         `${label}: container at ${vc.x},${vc.y} (expected x=${comps.x + 60} or y=${comps.y + 60})`,
+      );
+    }
+    if (
+      vc.x < comps.x - TOL ||
+      vc.y < comps.y - TOL ||
+      vc.x + vc.w > comps.x + comps.w + TOL ||
+      vc.y + vc.h > comps.y + comps.h + TOL
+    ) {
+      issues.push(
+        `${label}: container at ${vc.x},${vc.y} ${vc.w}x${vc.h} overflows Components board ${comps.w}x${comps.h}`,
       );
     }
 
@@ -64,21 +101,25 @@ export const auditPage = (pageName: string, tops: ShapeInfo[], issues: string[])
       }
 
       const lang = m.variantProps?.Language;
-      if (lang === "English" || lang === "Japanese") {
+      if (lang !== undefined && lang !== "EN" && lang !== "JA") {
         issues.push(`${label}: Language=${lang} (expected EN/JA)`);
       }
-    }
 
-    for (let i = 0; i < mains.length; i++) {
-      for (let j = i + 1; j < mains.length; j++) {
-        if (overlaps(mains[i], mains[j])) {
-          issues.push(
-            `${label}: mains overlap (${mains[i].name}@${mains[i].x},${mains[i].y} vs ${mains[j].name}@${mains[j].x},${mains[j].y})`,
-          );
-        }
-      }
+      allMains.push({ label, main: m });
     }
   });
+
+  for (let i = 0; i < allMains.length; i++) {
+    for (let j = i + 1; j < allMains.length; j++) {
+      const a = allMains[i];
+      const b = allMains[j];
+      if (overlaps(a.main, b.main)) {
+        issues.push(
+          `${a.label}: mains overlap (${a.main.name}@${a.main.x},${a.main.y} vs ${b.label}: ${b.main.name}@${b.main.x},${b.main.y})`,
+        );
+      }
+    }
+  }
 };
 
 export const auditFile = async (penpot: Penpot, file: string): Promise<string[]> => {
