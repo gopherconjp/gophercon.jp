@@ -8,22 +8,18 @@ File: `gopherconjp`. Code inherits via sync with no strict constraints.
 
 ## Boards
 
-- Per page: `Desktop` / `Mobile` selections plus `Components` board.
-- `Components` holds per-section variant containers (e.g. `404 / Section1`); sections are variant components, not plain boards. `Desktop` / `Mobile` compose instances only.
-- Variant containers arrange variants in a grid with `60px` gaps.
+- See `penpot-layout` for board positions, container sizes, and the 2x2 `Language` x `Viewport` grid.
+- Reference pages are the existing shared pages; new pages copy their structure exactly before replacing content.
 
 ## Sections
 
-- Section layout checklist:
-  1. ContentBox-based, full-width `content` frame, `64px` vertical padding.
-  2. Gaps `32px` / `48px`.
-  3. Outer frame centered; inner content left-aligned except `body` centered.
-- Exception to no-fill rule: white sections paint `#FFFFFF`; `content` frames never take fills (clear `createBoard` white default).
-- Body centered (`align=center` on text element) unless specified otherwise.
-- Body inline links use Link Default styling (`#68CCE7`, underline) via `TextRange`, not separate Link instances.
+- See `penpot-layout` for the section checklist.
 
 ## Assembly
 
-- Instances only: variant choice, resize, text content (text-element height rule: see `penpot-design`).
+- All edits are contained in the Components board (right side): variant choice, resize, and text content live on the section mains there (text-element height rule: see `penpot-api`).
+- `Desktop` / `Mobile` boards only compose those component instances in order; never edit, resize, or override instance internals on the Desktop / Mobile boards — fix the main and let propagation reflect it with no overrides.
 - Anything else needs a new variant; report and ask a human. Unsupported variant request → error listing valid variants, no guessing.
 - `Desktop` / `Mobile`: instances in order; variant selection only.
+- Sole override exception: Page Banner text is per-page, so instances override its two text elements; the mains keep the About defaults (`GopherCon Japanとは` / `About`) and every other page overrides.
+- Before export, run `bun run penpot:audit` (see `penpot-audit`) and fix every reported deviation; a PNG check alone never passes a page.
