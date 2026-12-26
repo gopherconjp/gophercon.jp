@@ -33,6 +33,7 @@ Run only when the user explicitly asks for a design change.
 - Language variant values are `EN` / `JA` (never `English` / `Japanese`) on every `Language` x `Viewport` container, including shared components such as the footer.
 - On normal pages, a four-main `Language` x `Viewport` container places EN left of JA and Desktop above Mobile; the `Common Components` page is exempt.
 - Section mains: `content` frame is horizontally centered in the main, its top padding is `64px`, and gaps between its children are `32px` / `40px` / `48px`.
+- Flex boards inside mains use `verticalSizing="auto"`; a fixed-height flex board with bottom padding over `8px` is reported as a stale height.
 - Year-specific checks live in `audit/{year}.ts` and run only for that year's file (2027: H2/H3 `Length` from text width, `Lines` from text height, band width/height/bottom gap `16px`, H2 `Align=Center` requires `Length=Short`, H3 board width equals text width).
 
 ## Invariants (not checked by audit)

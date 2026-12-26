@@ -17,6 +17,11 @@ Run only when the user explicitly asks for a design change.
 - Per page: `Desktop` / `Mobile` selections plus `Components` board.
 - `Components` holds per-section variant containers (e.g. `home / Section1`, `Language` x `Viewport`); sections are variant components, not plain boards. `Desktop` / `Mobile` compose instances only (page-banner, sections, header, footer).
 - Board positions, container stacking, padding, gaps, strokes, and EN/JA composition follow the `penpot-audit` invariants (single source of truth).
+- Flex board sizing:
+  1. If the board wraps content, use `verticalSizing="auto"` (Fit Content) so its height tracks its children.
+  2. Use a fixed height only for controls with a designed height (header, nav links, buttons).
+     A fixed board whose content shrinks keeps stale empty space at the bottom.
+  3. If a section embeds a shared component such as Markdown, place a component instance instead of copying the main's boards, so the instance inherits the main's auto sizing.
 
 ## Text band
 
