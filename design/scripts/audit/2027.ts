@@ -17,7 +17,7 @@ const checkHeadingLength: YearRule["check"] = (label, vc) => {
 
     const length = main.variantProps?.Length;
     if (isH2) {
-      const expected = text.w <= 168 + TOL ? "Short" : text.w >= 372 - TOL ? "Long" : "Medium";
+      const expected = text.w <= 168 + TOL ? "Short" : text.w > 372 + TOL ? "Long" : "Medium";
       if (length !== expected) {
         issues.push(
           `${label}: H2 Length=${length} for text width ${text.w} (expected ${expected})`,

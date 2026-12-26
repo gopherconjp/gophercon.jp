@@ -13,7 +13,7 @@ These rules are 2027-specific (they mirror `src/components/2027/_styles/elements
 
 - Variant selection mirrors code (`src/components/2027/_styles/elements.css`): board shrink-wraps text (`inline-block`, `max-width: 100%`); band `clamp(board, 168, 372)`.
 - Measure single-line width (join wraps temporarily; re-read after settle). Fits content → 1-line variant, else 2-line.
-- `Length`: `<168px` Short, `>372px` Long, else Medium (cf. About Section1).
+- `Length`: `<=168px` Short, `>372px` Long, else Medium (cf. About Section1).
 - Text Alignment (CSS `text-align` in code, Penpot variant property `Align`): Center only when the element carries `h2.center` in code (card labels), else Left.
 - `h2.center` is Short-only; the audit requires `Align=Center` to pair with `Length=Short`.
 - Never resize height — from `Lines` variant.
