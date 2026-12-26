@@ -57,5 +57,5 @@ bun run penpot:reset && bun run penpot  # full reset (DB wiped)
 | `compose.yaml`          | Whole stack: Penpot + built-in MCP + Postgres + Valkey                                      |
 | `scripts/`              | `up` / `export` / `import` / `mcp` / `down` / `reset`, helpers in `lib`                     |
 | `scripts/lib/config.ts` | Source of truth: `cfg.files` defines the design files, `cfg.libs` the import-only lib files |
-| `snapshot/*.penpot`     | Exported snapshots, one per design file (e.g. `gopherconjp-2027.penpot`)                    |
+| `snapshot/*.penpot`     | Exported snapshots, one per design file (e.g. `gopherconjp-{year}.penpot`)                  |
 | `lib/*.penpot`          | Libraries (e.g. `Material-Design-Icons.penpot`), import-only                                |

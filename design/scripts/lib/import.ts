@@ -25,7 +25,6 @@ export const ensureProject = async (penpot: Penpot): Promise<Project> => {
   return penpot.createProject(team.id, cfg.project);
 };
 
-// Ensure the project + design file exist for `file`, restoring its source when the file is missing.
 export const ensureDesign = async (penpot: Penpot, file: string): Promise<EnsureResult> => {
   const found = await penpot.findDesign(cfg.project, file);
   if (found?.file) {

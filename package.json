@@ -27,7 +27,8 @@
     "penpot:import": "bun design/scripts/import.ts",
     "penpot:down": "bun design/scripts/down.ts",
     "penpot:reset": "bun design/scripts/reset.ts",
-    "penpot:mcp": "bun design/scripts/mcp.ts"
+    "penpot:mcp": "bun design/scripts/mcp.ts",
+    "penpot:audit": "bun design/scripts/audit.ts"
   },
   "dependencies": {
     "@iconify-json/mdi": "1.2.3",

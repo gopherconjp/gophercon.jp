@@ -30,9 +30,9 @@ reviews:
       instructions: |
         Local-only single-user tooling for self-hosted Penpot on `localhost`; never deployed.
         Accept by design (do not report): fixed documented credentials (`creative@gophercon.jp` / `password`), password in terminal output, hardcoded config, plain HTTP to localhost, minimal transport hardening, strict `JSON.parse` for MCP config (JSONC support is out of scope).
-    - path: "src/components/common/i18n/**"
-      instructions: |
-        Intentional locale behavior; accept by design (do not report): `LocaleRedirector` redirects on every page by browser locale; unsupported locales fall back to `defaultLocale` (keep guard, never hardcode `ENGLISH`); `LocaleSwitcher` persists clicked locale to avoid redirect bounce.
+        Accept by design (do not report): composition order beyond header-first/footer-last (page-banner position and section sequence) and missing header/footer instances are verified visually, not by audit; Home has no header or page-banner and 404 has only Section1, so a uniform rule would reject valid boards.
+        Accept by design (do not report): the Language x Viewport grid check applies to normal pages only; Common components such as the footer use a single column and are exempt.
+        Accept by design (do not report): horizontal gaps are measured on the widest row per right-edge unit; right-aligned variants whose widest rows differ are not measured, because unit-extent measurement rejects valid 2x2 grids and Common tops.
     - path: "src/components/2027/_common/header/**"
       instructions: |
         Intentional design; accept by design (do not report): nav labels stay English in all locales (only destinations localized via `getLocalizedUrl`); current `NavLink` uses `tabindex={-1}` + `aria-current="page"`.
