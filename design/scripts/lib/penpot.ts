@@ -34,6 +34,7 @@ interface StrokeInfo {
 }
 
 export interface ShapeInfo {
+  id: string;
   name: string;
   x: number;
   y: number;
@@ -42,8 +43,10 @@ export interface ShapeInfo {
   fills: unknown[];
   strokes: StrokeInfo[];
   variantProps: Record<string, string> | null;
-  variantError: string | null;
   isVariantContainer: boolean;
+  componentId: string | null;
+  mainId: string | null;
+  mainPageId: string | null;
   children: ShapeInfo[];
 }
 
@@ -65,15 +68,14 @@ export class PenpotError extends Error {
 
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/;
 
-// Minimal client for Penpot's RPC API: POST /api/main/methods/<name>,
-// auth via the `auth-token` cookie returned by login().
 interface RawShape {
   id: string;
   name?: string;
-  x?: number;
-  y?: number;
-  width?: number;
-  height?: number;
+  x?: number | null;
+  y?: number | null;
+  width?: number | null;
+  height?: number | null;
+  selrect?: { x?: number; y?: number; width?: number; height?: number } | null;
   strokes?: Array<{
     strokeColor?: string;
     strokeWidth?: number;
@@ -88,6 +90,8 @@ interface RawShape {
 
 interface RawComponent {
   variantProperties?: Array<{ name: string; value: string }>;
+  mainInstanceId?: string;
+  mainInstancePage?: string;
 }
 
 interface RawPage {
@@ -115,13 +119,10 @@ const parsePages = (file: RawFile): PageInfo[] => {
   return pages.map((page) => {
     const objects = page.objects ?? {};
 
-    const build = (id: string, depth: number): ShapeInfo | null => {
+    const build = (id: string): ShapeInfo => {
       const o = objects[id];
       if (!o) {
         throw new Error(`get-file response references missing shape ${id} on page "${page.name}"`);
-      }
-      if (depth > 8) {
-        return null;
       }
 
       const props = o.componentId ? components[o.componentId]?.variantProperties : undefined;
@@ -129,16 +130,15 @@ const parsePages = (file: RawFile): PageInfo[] => {
         ? Object.fromEntries(props.map((pr) => [pr.name, pr.value]))
         : null;
 
-      const children = (o.shapes ?? [])
-        .map((cid) => build(cid, depth + 1))
-        .filter((c): c is ShapeInfo => c !== null);
+      const children = (o.shapes ?? []).map((cid) => build(cid));
 
       return {
+        id,
         name: o.name ?? "",
-        x: o.x ?? 0,
-        y: o.y ?? 0,
-        w: o.width ?? 0,
-        h: o.height ?? 0,
+        x: o.x ?? o.selrect?.x ?? 0,
+        y: o.y ?? o.selrect?.y ?? 0,
+        w: o.width ?? o.selrect?.width ?? 0,
+        h: o.height ?? o.selrect?.height ?? 0,
         fills: o.fills ?? [],
         strokes: (o.strokes ?? []).map((s) => ({
           color: s.strokeColor ?? "",
@@ -147,16 +147,16 @@ const parsePages = (file: RawFile): PageInfo[] => {
           alignment: s.strokeAlignment ?? "",
         })),
         variantProps,
-        variantError: null,
         isVariantContainer: o.isVariantContainer ?? false,
+        componentId: o.componentId ?? null,
+        mainId: o.componentId ? (components[o.componentId]?.mainInstanceId ?? null) : null,
+        mainPageId: o.componentId ? (components[o.componentId]?.mainInstancePage ?? null) : null,
         children,
       };
     };
 
     const root = Object.values(objects).find((o) => o.name === "Root Frame");
-    const tops = (root?.shapes ?? [])
-      .map((id) => build(id, 0))
-      .filter((t): t is ShapeInfo => t !== null);
+    const tops = (root?.shapes ?? []).map((id) => build(id));
 
     return { id: page.id, name: page.name, tops };
   });
