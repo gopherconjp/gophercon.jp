@@ -10,7 +10,6 @@ Verify with `penpot_api_info` before guessing; this file records only verified b
 
 - `execute_code` without `sessionId` uses the single connected session; with several sessions, pass the chosen `sessionId` or ask the user to pick one.
 - A session dies on tab close or navigation (`plugin connection closed`, `No Penpot sessions are connected`). Reconnect from the Penpot MCP menu; do not retry the same failing call.
-- Confirm `penpot.currentFile.name` before any edit; never assume the file.
 
 ## Shapes
 
@@ -32,13 +31,13 @@ Verify with `penpot_api_info` before guessing; this file records only verified b
 - `createVariantFromComponents` accepts mains only; bundling boards in one `createComponent` yields copy children (rejected). On `:shapes`, check input kind — plain → main-ify, copy → rebuild plain and retry once, then ask a human.
 - Variant-main resize propagates to instances.
 - `switchVariant` on instances resets nested text to the new main defaults; restore text, re-measure `growType='auto-width'` + `waitForLayoutUpdate()`, restore `auto-height`, then resize text and board.
-- Instance text (`auto-width` follows content): never `resize` height (it comes from the variant, e.g. `Lines`); to change height, switch the variant first; if switching is impossible, replace with a fresh instance.
+- Instance text (`auto-width` follows content): never `resize` height; to change height, switch the variant first; if switching is impossible, replace with a fresh instance.
 - After changing nested-instance text, re-anchor the label (`label.parentX = 0; label.parentY = 0`).
 
 ## Text
 
 - `growType`: `auto-width` follows content, `auto-height` grows down, `fixed` never reflows; a `characters` change may need `resize`.
-- Text `align` is CSS `text-align`; parent flex `alignItems` is block placement; `textAlign` on shapes is a phantom property and is ignored.
+- Text `align` is CSS `text-align`; parent flex `alignItems` is block placement.
 - `text.getRange(start, end)` returns a settable `TextRange` (`characters`, `fontWeight`, `fontVariantId`, ...); bold needs a real Bold font file (no faux bold).
 - Column flex margins are additive (`bottomMargin` + next `topMargin`); write `topMargin` / `bottomMargin` individually, never `verticalMargin` (linked). If a write looks ignored, rewrite both sides individually, then re-verify `parentY` / `height` and `tokens`.
 
