@@ -9,7 +9,7 @@ export const cfg = {
   libs: ["Material-Design-Icons"],
 };
 
-const LIB = import.meta.dir; // design/scripts/lib
+const LIB = import.meta.dir;
 export const paths = {
   design: resolve(LIB, "../.."),
   compose: resolve(LIB, "../../compose.yaml"),
