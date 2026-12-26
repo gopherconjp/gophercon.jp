@@ -15,7 +15,7 @@ const exportOne = async (penpot: Penpot, file: string): Promise<void> => {
 
   const snapshot = snapshotPath(file);
 
-  const { fileId, issues } = await auditFile(penpot, file);
+  const { fileId, issues } = await auditFile(penpot, file, { forExport: true });
   if (issues.length > 0) {
     for (const issue of issues) {
       console.error(`- ${issue}`);
