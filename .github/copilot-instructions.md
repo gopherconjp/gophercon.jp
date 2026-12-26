@@ -3,7 +3,7 @@
 ## Design (Penpot)
 
 - See `penpot-design` skill for the full workflow. Only run when the user explicitly asks.
-- Two files: `gopherconjp` (shared) and `gopherconjp-2027` (year-specific). Confirm `penpot.currentFile.name` first, then follow `penpot-page-shared` / `penpot-page-2027` respectively (`penpot-design` covers shared mechanics).
+- Two files: `gopherconjp` (shared) and `gopherconjp-{year}` (year-specific). Confirm `penpot.currentFile.name` first, then follow `penpot-page-shared` / `penpot-page-2027` respectively (`penpot-design` covers shared mechanics).
 
 ## Code
 

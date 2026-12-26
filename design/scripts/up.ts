@@ -12,7 +12,6 @@ const main = async (): Promise<void> => {
 
   console.log("Waiting for the Penpot API ...");
 
-  // Create the profile once on the very first boot.
   const penpot = new Penpot(cfg.url);
   const deadline = Date.now() + 4 * 60 * 1000;
   let provisioned = false;
