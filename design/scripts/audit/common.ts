@@ -315,6 +315,22 @@ const checkGrid = (label: string, vc: ShapeInfo): string[] => {
   return issues;
 };
 
+const checkStaleHeights = (label: string, mains: ShapeInfo[]): string[] =>
+  mains.flatMap((main) =>
+    collectShapes(main)
+      .filter(
+        (shape) => shape.isFlex && shape.verticalSizing === "fix" && shape.children.length > 0,
+      )
+      .flatMap((shape) => {
+        const bottomPad = shape.y + shape.h - boundsOf(shape.children).maxY;
+        return bottomPad > 8
+          ? [
+              `${label}: stale fixed height ${shape.name} bottom padding ${bottomPad.toFixed(2)} (expected auto)`,
+            ]
+          : [];
+      }),
+  );
+
 const checkVariantContainer = (
   label: string,
   vc: ShapeInfo,
@@ -333,6 +349,7 @@ const checkVariantContainer = (
       .flatMap((extraRule) => extraRule.check(label, vc)),
     ...checkOverlaps(label, mains),
     ...checkGaps(label, mains),
+    ...checkStaleHeights(label, vc.children),
   ];
 };
 

@@ -12,6 +12,9 @@ File: `gopherconjp-{year}`. Code inherits via sync with no strict constraints.
 ## Sections
 
 - See `penpot-layout` for the section checklist and `penpot-headings` for H2/H3 variant selection.
+- The Common Components Markdown component holds generic Japanese sample text for the design stage, because the actual content does not matter yet.
+- Do not put real CFP or bylaws copy in the design.
+- Sections that use Markdown embed the sample text verbatim and unchanged.
 
 ## Assembly
 
