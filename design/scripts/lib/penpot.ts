@@ -105,8 +105,8 @@ interface RawFile {
 
 const parsePages = (file: RawFile): PageInfo[] => {
   const pagesIndex = file.data?.pagesIndex;
-  if (!pagesIndex) {
-    throw new Error("get-file response has no pagesIndex; cannot audit pages");
+  if (!pagesIndex || Object.keys(pagesIndex).length === 0) {
+    throw new Error("get-file response has no pages; cannot audit pages");
   }
 
   const components = file.data?.components ?? {};
@@ -117,7 +117,10 @@ const parsePages = (file: RawFile): PageInfo[] => {
 
     const build = (id: string, depth: number): ShapeInfo | null => {
       const o = objects[id];
-      if (!o || depth > 8) {
+      if (!o) {
+        throw new Error(`get-file response references missing shape ${id} on page "${page.name}"`);
+      }
+      if (depth > 8) {
         return null;
       }
 
