@@ -36,6 +36,7 @@ interface StrokeInfo {
 export interface ShapeInfo {
   id: string;
   name: string;
+  type: string;
   x: number;
   y: number;
   w: number;
@@ -47,6 +48,8 @@ export interface ShapeInfo {
   componentId: string | null;
   mainId: string | null;
   mainPageId: string | null;
+  verticalSizing: string | null;
+  isFlex: boolean;
   children: ShapeInfo[];
 }
 
@@ -71,6 +74,7 @@ const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/;
 interface RawShape {
   id: string;
   name?: string;
+  type?: string;
   x?: number | null;
   y?: number | null;
   width?: number | null;
@@ -86,6 +90,8 @@ interface RawShape {
   isVariantContainer?: boolean;
   fills?: unknown[];
   shapes?: string[];
+  layoutItemVSizing?: string;
+  layout?: string;
 }
 
 interface RawComponent {
@@ -135,6 +141,7 @@ const parsePages = (file: RawFile): PageInfo[] => {
       return {
         id,
         name: o.name ?? "",
+        type: o.type ?? "",
         x: o.x ?? o.selrect?.x ?? 0,
         y: o.y ?? o.selrect?.y ?? 0,
         w: o.width ?? o.selrect?.width ?? 0,
@@ -151,6 +158,8 @@ const parsePages = (file: RawFile): PageInfo[] => {
         componentId: o.componentId ?? null,
         mainId: o.componentId ? (components[o.componentId]?.mainInstanceId ?? null) : null,
         mainPageId: o.componentId ? (components[o.componentId]?.mainInstancePage ?? null) : null,
+        verticalSizing: o.layoutItemVSizing ?? null,
+        isFlex: o.layout === "flex",
         children,
       };
     };
