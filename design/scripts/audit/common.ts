@@ -415,6 +415,7 @@ const checkComposition = (
   spec: BoardSpec,
   mains: Map<string, ShapeInfo> = new Map(),
   pageId: string | null = null,
+  sharedPageId: string | null = null,
 ): string[] => {
   if (!board) {
     return [];
@@ -449,7 +450,7 @@ const checkComposition = (
       continue;
     }
 
-    if (pageId !== null && child.mainPageId !== pageId && !child.name.startsWith("common /")) {
+    if (pageId !== null && child.mainPageId !== pageId && child.mainPageId !== sharedPageId) {
       issues.push(`${label}: instance ${child.name} main is on another page`);
     }
 
@@ -525,6 +526,7 @@ export const auditPage = (
   extraRules: YearRule[] = [],
   mains: Map<string, ShapeInfo> = new Map(),
   pageId: string | null = null,
+  sharedPageId: string | null = null,
 ): string[] => {
   const desktop = tops.find((t) => t.name.endsWith(DESKTOP_BOARD.suffix));
   const mobile = tops.find((t) => t.name.endsWith(MOBILE_BOARD.suffix));
@@ -534,8 +536,8 @@ export const auditPage = (
     return [
       ...checkBoard(pageName, tops, DESKTOP_BOARD),
       ...checkBoard(pageName, tops, MOBILE_BOARD),
-      ...checkComposition(pageName, desktop, DESKTOP_BOARD, mains, pageId),
-      ...checkComposition(pageName, mobile, MOBILE_BOARD, mains, pageId),
+      ...checkComposition(pageName, desktop, DESKTOP_BOARD, mains, pageId, sharedPageId),
+      ...checkComposition(pageName, mobile, MOBILE_BOARD, mains, pageId, sharedPageId),
       `${pageName}: missing Components board`,
     ];
   }
@@ -543,8 +545,8 @@ export const auditPage = (
   return [
     ...checkBoard(pageName, tops, DESKTOP_BOARD),
     ...checkBoard(pageName, tops, MOBILE_BOARD),
-    ...checkComposition(pageName, desktop, DESKTOP_BOARD, mains, pageId),
-    ...checkComposition(pageName, mobile, MOBILE_BOARD, mains, pageId),
+    ...checkComposition(pageName, desktop, DESKTOP_BOARD, mains, pageId, sharedPageId),
+    ...checkComposition(pageName, mobile, MOBILE_BOARD, mains, pageId, sharedPageId),
     ...checkComponentsBoard(pageName, comps),
     ...comps.children.flatMap((vc) => checkContainer(pageName, comps, vc, extraRules)),
     ...checkGaps(pageName, comps.children),

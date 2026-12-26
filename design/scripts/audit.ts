@@ -34,6 +34,7 @@ export const auditPageEntry = (
   tops: ShapeInfo[],
   mains: Map<string, ShapeInfo> = new Map(),
   pageId: string | null = null,
+  sharedPageId: string | null = null,
 ): string[] => {
   const extraRules = EXTRA_RULES_BY_FILE.get(file) ?? [];
 
@@ -41,7 +42,7 @@ export const auditPageEntry = (
   if (pageLabel === SHARED_PAGE) {
     return auditCommonPage(pageName, tops, extraRules);
   }
-  return auditPage(pageName, tops, extraRules, mains, pageId);
+  return auditPage(pageName, tops, extraRules, mains, pageId, sharedPageId);
 };
 
 export const auditFile = async (
@@ -56,12 +57,13 @@ export const auditFile = async (
 
   const pages = await penpot.getPages(design.file.id);
   const mains = collectMains(pages);
+  const sharedPageId = pages.find((page) => page.name === SHARED_PAGE)?.id ?? null;
 
   const issues = pages.flatMap((page) => {
     if (options?.forExport && EXPORT_EXCLUDED_PAGES.has(page.name)) {
       return [];
     }
-    return auditPageEntry(file, `${file} / ${page.name}`, page.tops, mains, page.id);
+    return auditPageEntry(file, `${file} / ${page.name}`, page.tops, mains, page.id, sharedPageId);
   });
 
   return { fileId: design.file.id, issues };
