@@ -44,7 +44,7 @@
   "devDependencies": {
     "@astrojs/compiler-rs": "0.6.0",
     "@astrojs/ts-content-mapper": "0.2.1",
-    "@storybook-astro/framework": "2.1.0",
+    "@storybook-astro/framework": "2.2.0",
     "@storybook/builder-vite": "11.1.2",
     "@stylistic/stylelint-config": "6.1.0",
     "@types/bun": "1.5.0",
